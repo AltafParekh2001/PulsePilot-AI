@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Pulse Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body data-token-ready="{{ 'true' if token_ready else 'false' }}">
+    <div class="page-glow page-glow-left"></div>
+    <div class="page-glow page-glow-right"></div>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <main class="layout">
+        <aside class="sidebar-panel" id="sidebar-panel">
+            <div class="sidebar-top">
+                <div class="sidebar-actions">
+                    <button type="button" class="primary-button sidebar-primary" id="new-chat-button">New chat</button>
+                    <button
+                        type="button"
+                        class="ghost-button sidebar-view-toggle"
+                        id="sidebar-view-toggle"
+                        aria-pressed="false"
+                    >
+                        Full chat view
+                    </button>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="section-heading">
+                    <span>Chats</span>
+                    <span class="section-meta" id="chat-count">0</span>
+                </div>
+                <div class="chat-list" id="chat-list" aria-label="Chat history list"></div>
+            </div>
+
+        </aside>
+
+        <section class="chat-panel">
+            <header class="chat-header">
+                <div class="chat-header-main">
+                    <button type="button" class="mobile-sidebar-toggle" id="sidebar-toggle">Chats</button>
+                    <p class="eyebrow">Conversation</p>
+                    <h2 id="current-chat-title">New chat</h2>
+                    <p class="chat-subtitle" id="current-chat-subtitle">Start a new conversation and your messages will appear here.</p>
+                </div>
+                <div class="chat-header-actions">
+                    <button type="button" class="desktop-sidebar-toggle" id="desktop-sidebar-toggle">Show sidebar</button>
+                    <div class="status-pill {{ 'ready' if token_ready else 'missing' }}" id="status-pill">
+                        {{ 'Ready' if token_ready else 'Needs token' }}
+                    </div>
+                </div>
+            </header>
+
+            <div class="chat-feed" id="chat-feed" aria-live="polite"></div>
+
+            <form class="composer" id="chat-form">
+                <label class="sr-only" for="message-input">Type your message</label>
+                <textarea id="message-input" rows="3" placeholder="Type your message here..."></textarea>
+                <div class="composer-actions">
+                    <button type="button" class="ghost-button" id="clear-button">Clear chat</button>
+                    <button type="submit" class="primary-button" id="send-button">Send message</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        window.CHATBOT_CONFIG = {
+            tokenReady: {{ 'true' if token_ready else 'false' }},
+            modelName: {{ model_name | tojson }}
+        };
+    </script>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
